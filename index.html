@@ -16,12 +16,11 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            background: linear-gradient(135deg, #ffe5ec 0%, #ffcad4 100%); /* خلفية متدرجة ناعمة ولطيفة */
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffcad4 100%);
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             overflow: hidden;
         }
 
-        /* الكارت الأبيض الرئيسي المطابق للصور */
         .card {
             background-color: white;
             padding: 35px 25px;
@@ -30,10 +29,8 @@
             max-width: 360px;
             width: 90%;
             text-align: center;
-            position: relative;
         }
 
-        /* حاوية الصورة لتظهر بشكل متناسق في الوسط */
         .img-container {
             width: 100%;
             display: flex;
@@ -47,7 +44,6 @@
             display: block;
         }
 
-        /* ستايل الكتابة باللون الوردي الغامق وحجم مناسب */
         h1 {
             color: #ff4d6d;
             font-size: 26px;
@@ -56,12 +52,13 @@
             line-height: 1.5;
         }
 
-        /* حاوية الأزرار وتنسيقها */
+        /* تنسيق حاوية الأزرار لمنع التداخل في البداية */
         .buttons {
             display: flex;
             justify-content: center;
             align-items: center;
             gap: 20px;
+            position: relative;
             min-height: 60px;
         }
 
@@ -70,28 +67,22 @@
             font-size: 18px;
             font-weight: bold;
             border: none;
-            border-radius: 30px; /* أزرار دائرية تماماً مثل الصورة */
+            border-radius: 30px;
             cursor: pointer;
             box-shadow: 0 4px 15px rgba(0,0,0,0.05);
             transition: transform 0.1s ease;
         }
 
-        /* زر "أي!" الوردي اللامع */
         #yesBtn {
             background-color: #ff477e;
             color: white;
         }
 
-        #yesBtn:active {
-            transform: scale(0.95);
-        }
-
-        /* زر "لا" الرمادي الذي يهرب */
+        /* زر "لا" غيبدا بموضع عادي ومبانيش فوق زر أي */
         #noBtn {
             background-color: #e0e0e0;
             color: #4f4f4f;
-            position: absolute; /* ضروري لتمكين الحركة العشوائية */
-            transition: all 0.2s ease;
+            z-index: 999;
         }
     </style>
 </head>
@@ -106,7 +97,7 @@
         
         <div class="buttons">
             <button id="yesBtn">أي!</button>
-            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">لا</button>
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()" ontouchstart="moveButton()">لا</button>
         </div>
     </div>
 
@@ -116,26 +107,30 @@
         const textQuestion = document.getElementById('textQuestion');
         const mainImage = document.getElementById('mainImage');
 
-        // دالة تجعل زر "لا" يهرب ويتغير مكانه تلقائياً عند الاقتراب أو اللمس
+        // دالة الهروب الذكية
         function moveButton() {
-            // حساب أبعاد الشاشة لمنع خروج الزر عن الحواف
-            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 30);
-            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 30);
+            // تحويل نمط الزر إلى absolute فقط عند المحاولة الأولى للتفاعل معه لكي لا يتداخل في البداية
+            if (noBtn.style.position !== 'absolute') {
+                noBtn.style.position = 'absolute';
+            }
+
+            // حساب مساحة الشاشة الآمنة للهروب لمنع اختفاء الزر خارج الحواف
+            const padding = 40;
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+            const randomX = Math.max(padding, Math.random() * maxX);
+            const randomY = Math.max(padding, Math.random() * maxY);
             
-            noBtn.style.left = `${x}px`;
-            noBtn.style.top = `${y}px`;
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
         }
 
-        // تأثير الضغط على زر "أي!" واظهار العبارة والصورة الأخيرة
         yesBtn.addEventListener('click', () => {
-            // النص النهائي المطلوب بالكامل مع القلب
             textQuestion.innerHTML = "ترة جنت اعرف رح تكولين أي ! ❤️";
-            
-            // تغيير الصورة لصورة البطريق الحامل للقلب I LOVE YOU المطابقة للصورة الأخيرة
             mainImage.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMDBwY2F3djN3b2Nxcnp2bXZwcnV4YmhmYTlsMmNpZnZsdjdrYWg0NiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/L40vL6V3f6fk90N7N5/giphy.gif";
-            mainImage.style.maxWidth = "140px"; // ضبط مقاس صورة البطريق لتظهر متناسقة
+            mainImage.style.maxWidth = "140px";
             
-            // إخفاء زر "لا" تماماً وتثبيت التصميم النهائي
             noBtn.style.display = 'none';
             yesBtn.style.display = 'none';
         });
