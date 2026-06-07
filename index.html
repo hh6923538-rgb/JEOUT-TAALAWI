@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Be My Valentine? ❤️</title>
+    <title>سلمى تحبيني لو لا ؟ ❤️</title>
     <style>
         * {
             margin: 0;
@@ -13,112 +13,129 @@
 
         body {
             display: flex;
-            flex-direction: column;
-            align-content: center;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            background-color: #ffe5ec;
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffcad4 100%); /* خلفية متدرجة ناعمة ولطيفة */
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            text-align: center;
             overflow: hidden;
         }
 
-        .container {
-            background: white;
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-            max-width: 400px;
+        /* الكارت الأبيض الرئيسي المطابق للصور */
+        .card {
+            background-color: white;
+            padding: 35px 25px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            max-width: 360px;
             width: 90%;
-            z-index: 10;
+            text-align: center;
+            position: relative;
+        }
+
+        /* حاوية الصورة لتظهر بشكل متناسق في الوسط */
+        .img-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 25px;
         }
 
         img {
-            width: 150px;
-            margin-bottom: 20px;
-            border-radius: 10px;
+            max-width: 160px;
+            height: auto;
+            display: block;
         }
 
+        /* ستايل الكتابة باللون الوردي الغامق وحجم مناسب */
         h1 {
             color: #ff4d6d;
-            font-size: 24px;
+            font-size: 26px;
             margin-bottom: 30px;
+            font-weight: bold;
+            line-height: 1.5;
         }
 
+        /* حاوية الأزرار وتنسيقها */
         .buttons {
             display: flex;
             justify-content: center;
             align-items: center;
             gap: 20px;
-            flex-wrap: wrap;
-            min-height: 80px;
+            min-height: 60px;
         }
 
         button {
-            padding: 12px 25px;
+            padding: 12px 35px;
             font-size: 18px;
             font-weight: bold;
             border: none;
-            border-radius: 10px;
+            border-radius: 30px; /* أزرار دائرية تماماً مثل الصورة */
             cursor: pointer;
-            transition: transform 0.2s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.1s ease;
         }
 
+        /* زر "أي!" الوردي اللامع */
         #yesBtn {
-            background-color: #38b000;
+            background-color: #ff477e;
             color: white;
         }
 
+        #yesBtn:active {
+            transform: scale(0.95);
+        }
+
+        /* زر "لا" الرمادي الذي يهرب */
         #noBtn {
-            background-color: #ff4d6d;
-            color: white;
-            position: relative;
+            background-color: #e0e0e0;
+            color: #4f4f4f;
+            position: absolute; /* ضروري لتمكين الحركة العشوائية */
+            transition: all 0.2s ease;
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <!-- تقدر تبدل رابط الصورة بأي قطة حركية بغيتي -->
-        <img id="cardImage" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3BwZms5Y210cm9vYW95YnZic3V4Z3V5OHg1M29tc290YmNndSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="Cute Cat">
-        <h1 id="question">Be My Valentine? 🥺👉👈</h1>
+    <div class="card">
+        <div class="img-container">
+            <img id="mainImage" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3BwZms5Y210cm9vYW95YnZic3V4Z3V5OHg1M29tc290YmNndSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="Cute Cats">
+        </div>
+        
+        <h1 id="textQuestion">سلمى تحبيني لو لا ؟</h1>
         
         <div class="buttons">
-            <button id="yesBtn">Yes! 💖</button>
-            <button id="noBtn">No 😢</button>
+            <button id="yesBtn">أي!</button>
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">لا</button>
         </div>
     </div>
 
     <script>
-        const yesBtn = document.getElementById('yesBtn');
         const noBtn = document.getElementById('noBtn');
-        const question = document.getElementById('question');
-        const cardImage = document.getElementById('cardImage');
+        const yesBtn = document.getElementById('yesBtn');
+        const textQuestion = document.getElementById('textQuestion');
+        const mainImage = document.getElementById('mainImage');
 
-        let yesSize = 18; // الحجم البدائي لخط زر نعم
-
-        // الخدعة: كل ما ضغط على "لا"، زر "نعم" كيكبر وزر "لا" كيصغار
-        noBtn.addEventListener('click', () => {
-            yesSize += 15; // كنزيدو في حجم زر نعم بـ 15 بكسل كل مرة
-            yesBtn.style.fontSize = `${yesSize}px`;
-            yesBtn.style.padding = `${yesSize/1.5}px ${yesSize*1.3}px`;
+        // دالة تجعل زر "لا" يهرب ويتغير مكانه تلقائياً عند الاقتراب أو اللمس
+        function moveButton() {
+            // حساب أبعاد الشاشة لمنع خروج الزر عن الحواف
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 30);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 30);
             
-            // اختياري: تصغير زر لا باش ميبقاش يبان
-            let currentNoSize = parseInt(window.getComputedStyle(noBtn).fontSize);
-            if (currentNoSize > 5) {
-                noBtn.style.fontSize = `${currentNoSize - 2}px`;
-                noBtn.style.padding = `${(currentNoSize - 2)/1.5}px`;
-            }
-        });
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        }
 
-        // ملي يضغط على "نعم" كتغير الرسالة والصورة
+        // تأثير الضغط على زر "أي!" واظهار العبارة والصورة الأخيرة
         yesBtn.addEventListener('click', () => {
-            question.innerHTML = "Yayyy! I knew it! 💖🎉";
-            // صورة احتفالية جديدة
-            cardImage.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbW90N3V5YTF6NXEwMXR5Mms0djNpdW9wY2VwMms0am95ZXhscmswaCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/KztT2c4u8mYYUiBtOh/giphy.gif";
+            // النص النهائي المطلوب بالكامل مع القلب
+            textQuestion.innerHTML = "ترة جنت اعرف رح تكولين أي ! ❤️";
             
-            // إخفاء الأزرار بعد الموافقة
+            // تغيير الصورة لصورة البطريق الحامل للقلب I LOVE YOU المطابقة للصورة الأخيرة
+            mainImage.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMDBwY2F3djN3b2Nxcnp2bXZwcnV4YmhmYTlsMmNpZnZsdjdrYWg0NiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/L40vL6V3f6fk90N7N5/giphy.gif";
+            mainImage.style.maxWidth = "140px"; // ضبط مقاس صورة البطريق لتظهر متناسقة
+            
+            // إخفاء زر "لا" تماماً وتثبيت التصميم النهائي
             noBtn.style.display = 'none';
             yesBtn.style.display = 'none';
         });
